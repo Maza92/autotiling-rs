@@ -1,0 +1,23 @@
+[package]
+name = "autotiling-rs"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0"
+description = "Automatic tiling for sway and i3 (Rust port of nwg-piotr/autotiling)"
+keywords = ["sway", "i3", "tiling", "wayland", "wm"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "autotiling"
+path = "src/main.rs"
+
+[dependencies]
+swayipc = "3.0"
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
